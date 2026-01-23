@@ -37075,32 +37075,3 @@ Epoch 119 | Batch 1980/2000 | Loss 0.626420
 Epoch 119 | Batch 1990/2000 | Loss 0.626248
 {}
 100 Test Acc = 76.36% +- 1.94%
-Epoch 119/120  | Max test acc 77.16 | Test acc 76.36 | Metrics: {}
-looking for best file in ./save//checkpoints/CUB/Conv4_protonet_aug_5way_5shot_n_eposide_2000
-got ./save//checkpoints/CUB/Conv4_protonet_aug_5way_5shot_n_eposide_2000/best_model.tar
-0/47
-10/47
-20/47
-30/47
-40/47
-Evaluating on CUB
-Testing with hn_val_epochs=0
-[INFO] Setting SEED: None
-n_query 16
-Using model file ./save//checkpoints/CUB/Conv4_protonet_aug_5way_5shot_n_eposide_2000/best_model.tar
-Traceback (most recent call last):
-  File "/home/chensh/projects/few-shot-hypernets-public/train.py", line 568, in <module>
-    test_results, bayesian_dicts = perform_test(params)
-                                   ^^^^^^^^^^^^^^^^^^^^
-  File "/home/chensh/projects/few-shot-hypernets-public/test.py", line 253, in perform_test
-    acc, test_time, bayesian_params_dict = single_test(params, i)
-                                           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/chensh/projects/few-shot-hypernets-public/test.py", line 218, in single_test
-    acc = feature_evaluation(cl_data_file, model, adaptation = params.adaptation, **few_shot_params)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/chensh/projects/few-shot-hypernets-public/test.py", line 44, in feature_evaluation
-    select_class = random.sample(class_list,n_way)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/chensh/miniconda/envs/meta/lib/python3.11/random.py", line 439, in sample
-    raise TypeError("Population must be a sequence.  "
-TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).

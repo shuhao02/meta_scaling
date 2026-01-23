@@ -59427,4 +59427,3 @@ Epoch 28 | Batch 8150/10000 | Loss 0.701557
 Epoch 28 | Batch 8160/10000 | Loss 0.701543
 Epoch 28 | Batch 8170/10000 | Loss 0.701761
 Epoch 28 | Batch 8180/10000 | Loss 0.701829
-EpocTraceback (most recent call last):

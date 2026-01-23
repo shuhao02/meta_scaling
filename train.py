@@ -549,32 +549,32 @@ if __name__ == '__main__':
     except Exception as e:
         print("Cannot save features bc of", e)
 
-    val_datasets = [params.dataset]
-    if params.dataset in ["cross", "miniImagenet"]:
-        val_datasets = ["cross", "miniImagenet"]
+    # val_datasets = [params.dataset]
+    # if params.dataset in ["cross", "miniImagenet"]:
+    #     val_datasets = ["cross", "miniImagenet"]
 
-    for idx, d in enumerate(val_datasets):
-        print("Evaluating on", d)
-        params.dataset = d
-        # num of epochs for finetuning on testing.
-        for hn_val_epochs in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 100, 200]:
-            params.hn_val_epochs = hn_val_epochs
-            params.hm_set_forward_with_adaptation = True
-            # add default test params
-            params.adaptation = True
-            params.repeat = 5
+    # for idx, d in enumerate(val_datasets):
+    #     print("Evaluating on", d)
+    #     params.dataset = d
+    #     # num of epochs for finetuning on testing.
+    #     for hn_val_epochs in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 100, 200]:
+    #         params.hn_val_epochs = hn_val_epochs
+    #         params.hm_set_forward_with_adaptation = True
+    #         # add default test params
+    #         params.adaptation = True
+    #         params.repeat = 5
 
-            print(f"Testing with {hn_val_epochs=}")
-            test_results, bayesian_dicts = perform_test(params)
-            if neptune_run is not None:
-                neptune_run[f"full_test/{d}/metrics @ {hn_val_epochs}"] = test_results
+    #         print(f"Testing with {hn_val_epochs=}")
+    #         test_results, bayesian_dicts = perform_test(params)
+    #         if neptune_run is not None:
+    #             neptune_run[f"full_test/{d}/metrics @ {hn_val_epochs}"] = test_results
 
-            for bayesian_dict in bayesian_dicts:
-                if bayesian_dict:
-                    for key in bayesian_dict.keys():
-                        fig = plt.figure()
-                        plt.hist(bayesian_dict[key], edgecolor="black", bins=20)
-                        neptune_run[key + f"/test_val_epochs@{hn_val_epochs}_val_dataset@{idx}"].upload(File.as_image(fig))
-                        plt.close(fig)
+    #         for bayesian_dict in bayesian_dicts:
+    #             if bayesian_dict:
+    #                 for key in bayesian_dict.keys():
+    #                     fig = plt.figure()
+    #                     plt.hist(bayesian_dict[key], edgecolor="black", bins=20)
+    #                     neptune_run[key + f"/test_val_epochs@{hn_val_epochs}_val_dataset@{idx}"].upload(File.as_image(fig))
+    #                     plt.close(fig)
 
 

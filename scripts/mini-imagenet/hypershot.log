@@ -18962,4 +18962,3 @@ Epoch 6 | Taskset 7560 | TS 1 | TS epochs 10 | Loss 0.208418607711792 | KLD_Loss
 Epoch 6 | Taskset 7580 | TS 1 | TS epochs 10 | Loss 0.17775163054466248 | KLD_Loss 0.0 | Train acc 76.62 +- 8.40 %
 Epoch 6 | Taskset 7600 | TS 1 | TS epochs 10 | Loss 0.20631816983222961 | KLD_Loss 0.0 | Train acc 76.63 +- 8.40 %
 Epoch 6 | Taskset 7620 | TS 1 | TS epochs 10 | Loss 0.1971629559993744 | KLD_Loss 0.0 | Train acc 76.62 +- 8.40 %
-Epoch 6 | Taskset 7640 | TS 1 | TS epochs 10 | Loss 0.13133776187896729 | KLD_Loss 0.0Traceback (most recent call last):
