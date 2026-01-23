@@ -20,6 +20,16 @@ Where:
 ---
 ### Experimental Data
 
+This is an example of how to download and prepare a dataset for training/testing. Here we assume the current directory is the project root folder:
+
+```
+cd filelists/DATASET_NAME/
+sh download_DATASET_NAME.sh
+```
+Replace `DATASET_NAME` with one of the following: `omniglot`, `CUB`, `miniImagenet`, `emnist`, `QMUL`. Notice that mini-ImageNet is a large dataset that requires substantial storage, therefore you can save the dataset in another location and then change the entry in `configs.py` in accordance.
+
+---
+
 The following table presents the original testing accuracy (%) for each model across different numbers of tasks on the CUB and MiniImageNet datasets.
 
 | | **CUB Tasks** | | | **MiniImageNet Tasks** | | |
