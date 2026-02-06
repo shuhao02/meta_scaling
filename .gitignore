@@ -1,3 +1,5 @@
 save/
 filelists/
 __pycache__/
+record/
+nohup.out

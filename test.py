@@ -39,9 +39,9 @@ def _set_seed(seed, verbose=True):
         if(verbose): print("[INFO] Setting SEED: None")
 
 def feature_evaluation(cl_data_file, model, n_way = 5, n_support = 5, n_query = 15, adaptation = False):
-    class_list = cl_data_file.keys()
+    class_list = list(cl_data_file.keys())
 
-    select_class = random.sample(class_list,n_way)
+    select_class = random.sample(class_list, n_way)
     z_all  = []
     for cl in select_class:
         img_feat = cl_data_file[cl]
@@ -54,7 +54,7 @@ def feature_evaluation(cl_data_file, model, n_way = 5, n_support = 5, n_query = 
     if adaptation:
         scores  = model.set_forward_adaptation(z_all, is_feature = True)
     else:
-        scores, _  = model.set_forward(z_all, is_feature = True)
+        scores  = model.set_forward(z_all, is_feature = True)
     pred = scores.data.cpu().numpy().argmax(axis = 1)
     y = np.repeat(range( n_way ), n_query )
     acc = np.mean(pred == y)*100 
@@ -208,7 +208,7 @@ def single_test(params, repeat_num):
         if isinstance(model, (MAML, BayesHMAML, HyperMAML)):
             acc_mean, acc_std, eval_time, *_ = model.test_loop( novel_loader, return_std = True, return_time=True)
         else:
-            acc_mean, acc_std, _, bayesian_params_dict = model.test_loop(novel_loader, return_std = True, epoch=repeat_num)
+            acc_mean, acc_std, _, bayesian_params_dict = model.test_loop(novel_loader, return_std = True)
 
     else:
         novel_file = os.path.join( checkpoint_dir.replace("checkpoints","features"), split_str +".hdf5") #defaut split = novel, but you can also test base or val classes
@@ -230,7 +230,7 @@ def single_test(params, repeat_num):
         if params.method in ['baseline', 'baseline++'] :
             exp_setting = '%s-%s-%s-%s%s %sshot %sway_test' %(params.dataset, split_str, params.model, params.method, aug_str, params.n_shot, params.test_n_way )
         else:
-            exp_setting = '%s-%s-%s-%s%s %sshot %sway_train %sway_test' %(params.dataset, split_str, params.model, params.method, aug_str , params.n_shot , params.train_n_way, params.test_n_way )
+            exp_setting = '%s-%s-%s-%s-%s%s %sshot %sway_train %sway_test' %(params.dataset, split_str, params.model, params.method, params.checkpoint_suffix, aug_str , params.n_shot , params.train_n_way, params.test_n_way )
         acc_str = '%d Test Acc = %4.2f%% +- %4.2f%%' %(iter_num, acc_mean, 1.96* acc_std/np.sqrt(iter_num))
         f.write( 'Time: %s, Setting: %s, Acc: %s \n' %(timestamp,exp_setting,acc_str)  )
 
@@ -261,7 +261,7 @@ def perform_test(params):
     std_time = np.std(time_list)
     print("-----------------------------")
     print(
-        f'Seeds = {repeat} | Overall Test Acc = {mean_acc:.2f} +- {std_acc:.2f}. Eval time: {mean_time:.2f} +- {std_time:.2f}' )
+        f'Seeds = {repeat}, | Overall Test Acc = {mean_acc:.2f} +- {std_acc:.2f}. Eval time: {mean_time:.2f} +- {std_time:.2f}' )
     print("-----------------------------")
     return {
         "accuracy_mean": mean_acc,
