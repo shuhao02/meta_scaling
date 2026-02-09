@@ -35,13 +35,13 @@ The following table presents the original testing accuracy (%) for each model ac
 | | **CUB Tasks** | | | **MiniImageNet Tasks** | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **No. Tasks** | **Hypershot** | **Protonet** | **RelationNet** | **Hypershot** | **Protonet** | **RelationNet** |
-| 10 | 66.95 | 65.69 | 65.45 | 61.54 | 61.65 | 57.80 |
-| 50 | 76.73 | 73.60 | 69.45 | 66.38 | 64.01 | 63.58 |
-| 100 | 78.26 | 73.91 | 73.25 | 66.18 | 66.74 | 63.83 |
+| 10 | 66.95 | 65.69 | 65.45 | 61.54 | 61.65 | 55.08 |
+| 50 | 76.73 | 73.60 | 69.45 | 66.38 | 64.01 | 63.11 |
+| 100 | 78.26 | 73.91 | 73.25 | 66.18 | 66.74 | 64.54 |
 | 200 | 77.25 | 75.42 | 73.38 | 66.85 | 66.09 | 66.83 |
 | 500 | 80.85 | 77.03 | 77.25 | 66.80 | 68.54 | 63.26 |
-| 1000 | 80.79 | 76.73 | 76.90 | 68.65 | 68.75 | 67.59 |
-| 2000 | 80.41 | 77.16 | 78.08 | 70.43 | 69.16 | 65.90 |
+| 1000 | 80.79 | 76.73 | 76.90 | 68.65 | 68.75 | 67.98 |
+| 2000 | 80.41 | 77.16 | 78.08 | 70.43 | 69.16 | 68.21 |
 
 ### Fitted Scaling Parameters
 The table below summarizes the fitted parameters for Hypershot, Protonet, and Relationnet across both the CUB (fine-grained) and MiniImageNet (coarse-grained) datasets based on the experimental data.
